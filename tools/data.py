@@ -1,16 +1,45 @@
 """Datos compartidos del sitio: productos, soluciones y contacto."""
+from urllib.parse import quote
 
 SITE = "https://www.wimprove.com"
+
+# Datos de contacto: se escriben UNA vez aquí. Los usan el footer, la página Contáctanos, el bloque de contacto del
+# home (build.py lo regenera) y el mensaje de error del formulario (va en data-email, lo lee js/main.js).
+ADDRESS_LINES = ("Av. Ruiz Cortines 390, Mitras Centro,", "64460 Monterrey, N.L., México")
+ADDRESS = " ".join(ADDRESS_LINES)
 
 CONTACT = {
     "name": "Juan Gonzalez",
     "phone": "(+52) 812321838",
     "phone_href": "+52812321838",
     "email": "juan.gonzalez@mdybpo.com",
-    "address": "Av. Ruiz Cortines 390, Mitras Centro, 64460 Monterrey, N.L., México",
-    "map_q": "Av.%20Ruiz%20Cortines%20390,%20Mitras%20Centro,%2064460%20Monterrey,%20N.L.,%20M%C3%A9xico",
+    "address": ADDRESS,
+    "address_lines": ADDRESS_LINES,
+    "map_q": quote(ADDRESS, safe=","),
     "facebook": "https://www.facebook.com/wimprove.oficial",
     "linkedin": "https://www.linkedin.com/company/wimprove-contact-center/",
+}
+
+# Contacto comercial que se muestra en la ficha de Wi IAudit (otra persona).
+CONTACT_IAUDIT = {
+    "name": "Abel Gutierrez",
+    "phone": "+52 (1) 81 2597 9368",
+    "phone_href": "+5218125979368",
+    "email": "agutierrez@wimprove.com",
+}
+
+# Analítica y seguimiento. TODO VACÍO = no se carga nada. Para activar uno, pega su ID entre las comillas y ejecuta
+# python tools/build.py. Antes de activarlos hay que decidir el aviso de cookies y actualizar la política de privacidad.
+#   gtm        Google Tag Manager, p. ej. "GTM-XXXXXXX".
+#              (La web actual wimprove.com usa "GTM-M8TRV5QH"; confirmar con el cliente que sigue vigente.)
+#   google_ads Google Ads directo, p. ej. "AW-1234567890". Si ya usas GTM, configura Ads dentro de GTM y deja esto vacío.
+#   clarity    Microsoft Clarity, p. ej. "abc123xyz9".
+#   hubspot    ID del portal de HubSpot para el seguimiento (cookie hubspotutk), p. ej. "50110305".
+ANALYTICS = {
+    "gtm": "",
+    "google_ads": "",
+    "clarity": "",
+    "hubspot": "",
 }
 
 PRIVACY_URL = "politica-de-privacidad-y-proteccion-de-datos-personales/"

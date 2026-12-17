@@ -155,7 +155,9 @@
         statusEl.textContent = '¡Gracias! Recibimos tu mensaje y te responderemos pronto.';
       } catch (err) {
         statusEl.classList.add('is-error');
-        statusEl.textContent = 'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a juan.gonzalez@mdybpo.com.';
+        // El correo viene del HTML (data-email, generado desde tools/data.py): no se repite aquí.
+        const mail = form.dataset.email;
+        statusEl.textContent = 'No pudimos enviar tu mensaje. Inténtalo de nuevo' + (mail ? ' o escríbenos a ' + mail : '') + '.';
       } finally {
         button.disabled = false;
         label.textContent = original;

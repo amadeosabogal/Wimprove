@@ -5,6 +5,8 @@ Uso (desde cualquier carpeta):  python tools/build.py
 
 - Escribe productos/, soluciones/, nosotros/, servicios/, contactanos/, catalogo/... y 404.html
 - Reemplaza el header y el footer de index.html (entre los marcadores <!-- build:header --> y <!-- build:footer -->)
+  y también, con sus propios marcadores, el contacto (contact-info, contact-map, contact-form) y la analítica
+  (analytics-head, analytics-body)
 - Genera sitemap.xml y robots.txt
 
 El contenido de las páginas está en tools/pages.py; los datos de productos y soluciones, en tools/data.py;
@@ -18,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from data import SITE  # noqa: E402
-from layout import footer, header, render  # noqa: E402
+from layout import analytics_body, analytics_head, contact_form, contact_info_list, contact_map, footer, header, render  # noqa: E402
 from pages import ALL_PAGES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,11 +33,24 @@ def replace_block(text, name, content):
     return pattern.sub(lambda m: f"{m.group(1)}\n  {content}\n  {m.group(2)}", text)
 
 
+def replace_inline(text, name, content):
+    """Como replace_block, pero sin añadir saltos de línea: si `content` está vacío, los marcadores quedan pegados."""
+    pattern = re.compile(rf"(<!-- build:{name} -->).*?(<!-- /build:{name} -->)", re.S)
+    if not pattern.search(text):
+        raise SystemExit(f"Falta el marcador <!-- build:{name} --> en index.html")
+    return pattern.sub(lambda m: f"{m.group(1)}{content}{m.group(2)}", text)
+
+
 def update_home():
     home = ROOT / "index.html"
     text = home.read_text(encoding="utf-8")
     text = replace_block(text, "header", header("", "", home=True))
     text = replace_block(text, "footer", footer(""))
+    text = replace_inline(text, "analytics-head", analytics_head())
+    text = replace_inline(text, "analytics-body", analytics_body())
+    text = replace_block(text, "contact-info", contact_info_list())
+    text = replace_block(text, "contact-map", contact_map())
+    text = replace_block(text, "contact-form", contact_form("", "", reveal=True))
     home.write_text(text, encoding="utf-8", newline="\n")
 
 

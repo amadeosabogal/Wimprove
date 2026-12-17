@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://www.wimprove.com/assets/img/welcome-bg.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://www.wimprove.com/" />
-  <link rel="icon" href="data:," />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon.png" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Wimprove","url":"https://www.wimprove.com/","logo":"https://www.wimprove.com/assets/brand/logo-wimprove.svg","sameAs":["https://www.facebook.com/wimprove.oficial","https://www.linkedin.com/company/wimprove-contact-center/"],"address":{"@type":"PostalAddress","streetAddress":"Av. Ruiz Cortines 390, Mitras Centro","postalCode":"64460","addressLocality":"Monterrey","addressRegion":"N.L.","addressCountry":"MX"}}
   </script>
@@ -35,16 +35,18 @@
       setTimeout(function () { if (!window.__wimproveReady) c.add('show-all'); }, 4000);
     })(document);
   </script>
+  <!-- build:analytics-head --><!-- /build:analytics-head --><link rel="preload" href="assets/phosphor/Phosphor-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/phosphor/bold.css" />
+  <link rel="stylesheet" href="assets/phosphor/fill.css" />
   <link rel="stylesheet" href="css/styles.css" />
   <noscript>
     <style>
       [data-reveal] { opacity: 1 !important; transform: none !important; }
     </style>
   </noscript>
-  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
 </head>
 
-<body>
+<body><!-- build:analytics-body --><!-- /build:analytics-body -->
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <div class="progress" aria-hidden="true"><span></span></div>
 
@@ -384,20 +386,21 @@
           <h2 class="h2" data-split>Contamos con todas las herramientas para hacer crecer tu empresa</h2>
           <p class="lead" data-reveal>¿Tienes dudas? Déjanos un mensaje y te responderemos.</p>
 
-          <ul class="info-list" data-reveal>
-            <li><i class="ph-bold ph-phone" aria-hidden="true"></i><div><strong>Juan Gonzalez</strong><a href="tel:+52812321838">(+52) 812321838</a></div></li>
-            <li><i class="ph-bold ph-envelope-simple" aria-hidden="true"></i><div><strong>Email</strong><a href="mailto:juan.gonzalez@mdybpo.com">juan.gonzalez@mdybpo.com</a></div></li>
-            <li><i class="ph-bold ph-map-pin" aria-hidden="true"></i><div><strong>Ubicación</strong><a href="https://maps.google.com/?q=Av.+Ruiz+Cortines+390,+Mitras+Centro,+64460+Monterrey,+N.L.,+M%C3%A9xico" target="_blank" rel="noopener">Av. Ruiz Cortines 390, Mitras Centro,<br />64460 Monterrey, N.L., México</a></div></li>
-          </ul>
+          <!-- build:contact-info -->
+  <ul class="info-list" data-reveal><li><i class="ph-bold ph-phone" aria-hidden="true"></i><div><strong>Juan Gonzalez</strong><a href="tel:+52812321838">(+52) 812321838</a></div></li><li><i class="ph-bold ph-envelope-simple" aria-hidden="true"></i><div><strong>Email</strong><a href="mailto:juan.gonzalez@mdybpo.com">juan.gonzalez@mdybpo.com</a></div></li><li><i class="ph-bold ph-map-pin" aria-hidden="true"></i><div><strong>Ubicación</strong><a href="https://maps.google.com/?q=Av.%20Ruiz%20Cortines%20390,%20Mitras%20Centro,%2064460%20Monterrey,%20N.L.,%20M%C3%A9xico" target="_blank" rel="noopener">Av. Ruiz Cortines 390, Mitras Centro,<br />64460 Monterrey, N.L., México</a></div></li></ul>
+  <!-- /build:contact-info -->
 
-          <div class="map" data-reveal>
+          <!-- build:contact-map -->
+  <div class="map" data-reveal>
             <iframe title="Ubicación de Wimprove en Monterrey" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
               src="https://maps.google.com/maps?q=Av.%20Ruiz%20Cortines%20390,%20Mitras%20Centro,%2064460%20Monterrey,%20N.L.,%20M%C3%A9xico&z=15&output=embed"></iframe>
           </div>
+  <!-- /build:contact-map -->
         </div>
 
-        <div class="form-card" data-reveal>
-          <form class="form js-contact-form" novalidate>
+        <!-- build:contact-form -->
+  <div class="form-card" data-reveal>
+          <form class="form js-contact-form" novalidate data-email="juan.gonzalez@mdybpo.com">
             <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="firstname" type="text" autocomplete="given-name" required /></div>
             <div class="field"><label for="f-apellido">Apellido</label><input id="f-apellido" name="lastname" type="text" autocomplete="family-name" required /></div>
             <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="company" type="text" autocomplete="organization" required /></div>
@@ -410,6 +413,7 @@
             <p class="form__status field--full" role="status" aria-live="polite"></p>
           </form>
         </div>
+  <!-- /build:contact-form -->
       </div>
     </section>
   </main>
@@ -455,9 +459,9 @@
 
   <a class="to-top" href="#inicio" aria-label="Volver arriba"><i class="ph-bold ph-arrow-up" aria-hidden="true"></i></a>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" integrity="sha384-O55L/6rhHr9CFvrxqv5luxOCcmVaBmETbZbJDP+Do8T0pztTACsFBD/IXCNkj7DV" crossorigin="anonymous"></script>
   <script src="js/main.js"></script>
 </body>
 

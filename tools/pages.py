@@ -1,19 +1,19 @@
 """Contenido de las páginas internas. Los textos vienen de wimprove.com (con erratas corregidas)."""
 from pathlib import Path
 
-from data import CONTACT, PRIVACY_URL, PRODUCTS, SOLUTIONS, product, solution
+from data import CONTACT_IAUDIT, PRIVACY_URL, PRODUCTS, SOLUTIONS, product, solution
 from layout import (
-    bullet_list, contact_form, cta_band, faq, feat_grid, ic, img, info_list, kpis, page_hero,
+    Safe, bullet_list, contact_form, contact_info_list, contact_map, cta_band, esc, faq, feat_grid, hl, ic, img, info_list, kpis, page_hero,
     product_card, related, render, root_for, section, solution_card, split, steps, tabs, video, yt,
 )
 
 CONTENT = Path(__file__).parent / "content"
-LINK_CTA = '<a class="btn btn--magnetic" href="#contacto">{label} ' + ic("arrow-right") + "</a>"
+LINK_CTA = Safe('<a class="btn btn--magnetic" href="#contacto">{label} ') + ic("arrow-right") + Safe("</a>")
 
 
 def hero_img(r, src, alt, small=False):
     cls = "hero-img hero-img--sm" if small else "hero-img"
-    return f'<div class="{cls}"><img src="{r}assets/{src}" alt="{alt}" /></div>'
+    return f'<div class="{cls}"><img src="{r}assets/{esc(src)}" alt="{esc(alt)}" /></div>'
 
 
 def p_ctas(label="Solicitar información", ghost=None):
@@ -21,10 +21,6 @@ def p_ctas(label="Solicitar información", ghost=None):
     if ghost:
         out += f'<a class="btn btn--ghost" href="{ghost[1]}">{ghost[0]}</a>'
     return out
-
-
-def hl(text):
-    return f'<span class="hl">{text}</span>'
 
 
 def trail_p(r, name):
@@ -130,13 +126,13 @@ def page_iaudit():
 
     biz = split(
         img(r, "img/iaudit/figura-contacto.webp", "Ejecutivo con laptop", 578, 578, "split__fig"),
-        '<span class="eyebrow">Beneficios para el negocio</span>'
-        '<h2 class="h2" data-split>Reducción de ' + hl("costos") + '</h2>'
-        '<p class="lead">Un analista de calidad en promedio puede hacer 200 monitoreos al mes. Con Wi IAudit puedes hacer, por el mismo presupuesto, 1000 monitoreos, y con un feedback de valor al ejecutivo.</p>'
+        Safe('<span class="eyebrow">Beneficios para el negocio</span>'
+        '<h2 class="h2" data-split>Reducción de ') + hl("costos") + Safe('</h2>'
+        '<p class="lead">Un analista de calidad en promedio puede hacer 200 monitoreos al mes. Con Wi IAudit puedes hacer, por el mismo presupuesto, 1000 monitoreos, y con un feedback de valor al ejecutivo.</p>')
         + bullet_list([
-            "<strong>Procesamiento rápido.</strong> Evalúa miles de interacciones en cuestión de minutos y optimiza los tiempos de respuesta ante las consultas de los clientes finales.",
-            "<strong>Monitoreo continuo.</strong> Supervisa todas las interacciones en tiempo real, garantizando altos estándares de servicio. Con alertas proactivas y análisis detallados, permite resolver problemas antes de que afecten la satisfacción del cliente.",
-            "<strong>Reduce el tiempo de aprendizaje.</strong> Mejora la experiencia de atención al cliente con un mejor aprendizaje del ejecutivo.",
+            ("Procesamiento rápido.", "Evalúa miles de interacciones en cuestión de minutos y optimiza los tiempos de respuesta ante las consultas de los clientes finales."),
+            ("Monitoreo continuo.", "Supervisa todas las interacciones en tiempo real, garantizando altos estándares de servicio. Con alertas proactivas y análisis detallados, permite resolver problemas antes de que afecten la satisfacción del cliente."),
+            ("Reduce el tiempo de aprendizaje.", "Mejora la experiencia de atención al cliente con un mejor aprendizaje del ejecutivo."),
         ]))
     body += "\n" + section(biz)
 
@@ -165,15 +161,12 @@ def page_iaudit():
         </div>"""
     body += "\n" + section(cmp_, eyebrow="Comparativo", title="Evaluaciones " + hl("precisas") + " y accionables", soft=True)
 
-    logos = '<ul class="logos" data-reveal>' + "".join(
+    logos = Safe('<ul class="logos" data-reveal>') + Safe("".join(
         f'<li>{img(r, f"img/clients/marca-{i}.webp", n, 254, 254)}</li>'
-        for i, n in enumerate(["MDY Customer Experience", "UTP", "Claro", "Telcel", "Maquinarias"], 1)) + "</ul>"
+        for i, n in enumerate(["MDY Customer Experience", "UTP", "Claro", "Telcel", "Maquinarias"], 1))) + Safe("</ul>")
     body += "\n" + section(logos, eyebrow="Casos de éxito", title="Empresas que ya " + hl("lo usan"), center=True)
 
-    contact = info_list([
-        ("phone", "Abel Gutierrez", '<a href="tel:+5218125979368">+52 (1) 81 2597 9368</a>'),
-        ("envelope-simple", "Email", '<a href="mailto:agutierrez@wimprove.com">agutierrez@wimprove.com</a>'),
-    ])
+    contact = contact_info_list(CONTACT_IAUDIT, with_address=False)
     body += "\n" + cta_band(r, "Eleva la calidad de tus ventas y atención al cliente", "¿Tienes dudas? Déjanos un mensaje.", ctx, contact)
     return product_page("wi-iaudit", "Wi IAudit procesa tus llamadas, chats y emails con inteligencia artificial para automatizar la calidad de tus agentes. Más evaluaciones, menos costos.", body)
 
@@ -206,7 +199,7 @@ def page_wixperiences():
         "Finalizada la videollamada, enviamos la encuesta al cliente para que califique la atención.",
         "Posibilidad de hacer seguimientos post atención por WhatsApp.",
     ], cols=4)
-    intro = ('<p class="lead lead--wide" data-reveal>¿Te gustaría ofrecer a tus clientes la posibilidad de realizar una videollamada desde tu web y resolver todas sus dudas? '
+    intro = Safe('<p class="lead lead--wide" data-reveal>¿Te gustaría ofrecer a tus clientes la posibilidad de realizar una videollamada desde tu web y resolver todas sus dudas? '
              '¡Con nuestro sistema de “Video Consulta en Vivo” puedes eso y mucho más!</p>')
     body += "\n" + section(intro + how, eyebrow="¿Cómo funciona?", title="Videollamadas desde tu " + hl("propia web"))
 
@@ -239,7 +232,7 @@ def page_wixperiences():
 
     why = kpis([("", 200000, "+", "Videollamadas atendidas desde 2018"), ("", 10, "+", "Años en desarrollo de software para omnicanalidad")])
     body += "\n" + section(
-        why + '<p class="lead lead--wide" data-reveal>Nuestra experiencia y éxito proveyendo el servicio de videollamadas ha sido imprescindible para el crecimiento de nuestros clientes en campos como la telemedicina, telecomunicaciones y retail. Somos parte de Wimprove, una empresa con proyectos de banca, telecomunicaciones, retail y seguros.</p>',
+        why + Safe('<p class="lead lead--wide" data-reveal>Nuestra experiencia y éxito proveyendo el servicio de videollamadas ha sido imprescindible para el crecimiento de nuestros clientes en campos como la telemedicina, telecomunicaciones y retail. Somos parte de Wimprove, una empresa con proyectos de banca, telecomunicaciones, retail y seguros.</p>'),
         eyebrow="Experiencia", title="Por qué Wi " + hl("Xperiences"))
 
     body += "\n" + cta_band(r, "¿Quieres empezar a mejorar tus ventas?", "Escríbenos para mayor información.", ctx)
@@ -257,9 +250,9 @@ def page_wicontact():
 
     what = split(
         img(r, "img/wicontact/hombre-rombo.webp", "Ejecutivo con tablet", 410, 468, "split__fig"),
-        '<span class="eyebrow">Plataforma</span><h2 class="h2" data-split>¿Qué es Wi ' + hl("Contact") + '?</h2>'
+        Safe('<span class="eyebrow">Plataforma</span><h2 class="h2" data-split>¿Qué es Wi ') + hl("Contact") + Safe('?</h2>'
         '<p class="lead">Wi Contact es un software de contact center omnicanal diseñado para centralizar y gestionar de manera eficiente las interacciones con los clientes a través de diversos canales: voz, chat, correo electrónico, redes sociales, mensajería instantánea y videollamadas. Su integración con inteligencia artificial permite automatizar procesos clave, como la clasificación y priorización de interacciones, la generación de respuestas inteligentes y el análisis avanzado de datos para mejorar la toma de decisiones.</p>'
-        '<p class="lead">Destaca por ofrecer una experiencia unificada, adaptándose a las necesidades específicas de cada cliente, al tiempo que optimiza el tiempo y los recursos de los agentes para maximizar la productividad y la satisfacción del cliente.</p>')
+        '<p class="lead">Destaca por ofrecer una experiencia unificada, adaptándose a las necesidades específicas de cada cliente, al tiempo que optimiza el tiempo y los recursos de los agentes para maximizar la productividad y la satisfacción del cliente.</p>'))
     body += "\n" + section(what)
 
     flujo = f'<div class="flow" data-reveal>{img(r, "img/wicontact/flujo.webp", "Diagrama del flujo general de Wi Contact", 1296, 813)}</div>'
@@ -332,7 +325,7 @@ def page_wicontact():
     ]
     rows = []
     for i, (title, image, items) in enumerate(benefits):
-        copy = f'<h3 class="h3">{title}</h3><dl class="deflist">' + "".join(f"<div><dt>{t}</dt><dd>{x}</dd></div>" for t, x in items) + "</dl>"
+        copy = Safe(f'<h3 class="h3">{title}</h3><dl class="deflist">') + Safe("".join(f"<div><dt>{t}</dt><dd>{x}</dd></div>" for t, x in items)) + Safe("</dl>")
         rows.append(f'<div class="benefit">{split(img(r, f"img/wicontact/{image}.webp", "", 397, 560, "split__photo"), copy, reverse=bool(i % 2))}</div>')
     body += "\n" + section("".join(rows), eyebrow="Beneficios", title=hl("Beneficios") + " de Wi Contact", soft=True, cls="section--benefits")
 
@@ -355,8 +348,8 @@ def page_wicontact():
         ("¿Es posible monitorear las interacciones en tiempo real?", "Sí, los supervisores pueden escuchar llamadas en tiempo real, supervisar chats y realizar intervenciones si es necesario."),
         ("¿Cómo administrar a mis agentes?", "Puedes gestionar agentes desde un panel de administración, asignarles canales específicos, supervisar su desempeño y configurar roles y permisos."),
     ])
-    faq_split = split('<div class="stack-sm">' + yt("vy82iU7lWqA", "Ejemplo práctico de atención omnicanal en Wi Contact") + img(r, "img/wicontact/dashboard.webp", "Dashboard de reportes de Wi Contact", 770, 489, "round") + '</div>',
-                      '<span class="eyebrow">Preguntas frecuentes</span><h2 class="h2" data-split>Resolvemos tus ' + hl("dudas") + '</h2>' + faqs)
+    faq_split = split(Safe('<div class="stack-sm">') + yt("vy82iU7lWqA", "Ejemplo práctico de atención omnicanal en Wi Contact") + img(r, "img/wicontact/dashboard.webp", "Dashboard de reportes de Wi Contact", 770, 489, "round") + Safe('</div>'),
+                      Safe('<span class="eyebrow">Preguntas frecuentes</span><h2 class="h2" data-split>Resolvemos tus ') + hl("dudas") + Safe('</h2>') + faqs)
     body += "\n" + section(faq_split, soft=True)
 
     extra = bullet_list([
@@ -443,9 +436,9 @@ def page_chatbots():
           '<p class="lead">Nuestro sistema puede identificar los números de tus clientes y derivarlos rápidamente con agentes especializados por WhatsApp, sin hacerlos pasar por un menú de opciones. Y si el cliente desea contactar al mismo agente por WhatsApp mediante un ID, lo derivamos al mismo agente de la atención.</p>'
           '<p class="lead">Para toda esta gestión se apoya en un sistema de CRM.</p>')
     rows = "".join([
-        '<div class="benefit">' + split(img(r, "img/chatbots/chatbot-01.webp", "Branding personalizado del chatbot", 644, 644, "split__photo"), c1) + "</div>",
-        '<div class="benefit">' + split(img(r, "img/chatbots/chatbot-02.webp", "Gráfica de ventas", 644, 644, "split__photo"), c2, reverse=True) + "</div>",
-        '<div class="benefit">' + split(img(r, "img/chatbots/chatbot-03.webp", "Ejecutiva de Contact Center", 644, 644, "split__photo"), c3) + "</div>",
+        Safe('<div class="benefit">') + split(img(r, "img/chatbots/chatbot-01.webp", "Branding personalizado del chatbot", 644, 644, "split__photo"), c1) + Safe("</div>"),
+        Safe('<div class="benefit">') + split(img(r, "img/chatbots/chatbot-02.webp", "Gráfica de ventas", 644, 644, "split__photo"), c2, reverse=True) + Safe("</div>"),
+        Safe('<div class="benefit">') + split(img(r, "img/chatbots/chatbot-03.webp", "Ejecutiva de Contact Center", 644, 644, "split__photo"), c3) + Safe("</div>"),
     ])
     body += "\n" + section(rows, soft=True, cls="section--benefits")
 
@@ -474,10 +467,10 @@ def page_chatbots():
         ("facebook-logo", "Chatbot para Facebook", "De manera fácil podemos implementar FAQs para tus redes sociales y dar respuestas inmediatas, e incluir imágenes para seleccionar respuestas u orientar a los clientes."),
     ], cols=3)
     body += "\n" + section(
-        '<p class="lead lead--wide" data-reveal>Nuestra omnicanalidad permite que tus clientes se comuniquen de manera sencilla y que la atención por bots o por agentes humanos sea más sencilla.</p>' + easy,
+        Safe('<p class="lead lead--wide" data-reveal>Nuestra omnicanalidad permite que tus clientes se comuniquen de manera sencilla y que la atención por bots o por agentes humanos sea más sencilla.</p>') + easy,
         eyebrow="Omnicanalidad", title="Wi Contact facilita que tus clientes " + hl("se comuniquen") + " de manera sencilla")
 
-    ent = ('<p class="lead lead--wide" data-reveal>Podemos integrarnos con CRMs como Salesforce, Microsoft Dynamics, etc. Nuestra integración con WhatsApp mediante una API permite la consulta, el registro de eventos, la automatización y el control de flujo con cualquier sistema que soporte REST. '
+    ent = Safe('<p class="lead lead--wide" data-reveal>Podemos integrarnos con CRMs como Salesforce, Microsoft Dynamics, etc. Nuestra integración con WhatsApp mediante una API permite la consulta, el registro de eventos, la automatización y el control de flujo con cualquier sistema que soporte REST. '
            'Contamos con seguridad para el acceso a nuestra API y somos compatibles con todos los estándares de seguridad.</p>')
     body += "\n" + section(ent, eyebrow="Integraciones", title="Wi Contact " + hl("empresarial"), soft=True)
     body += "\n" + cta_band(r, "¿Quieres empezar a mejorar tus ventas?", "Escríbenos para mayor información.", ctx)
@@ -547,9 +540,9 @@ def _solution_body(slug, eyebrow, headline, lead, content_html, second_img, seco
 
 
 def page_atencion():
-    content = ('<span class="eyebrow">Desde el punto de vista estratégico</span><h2 class="h2" data-split>El servicio al cliente es ' + hl("lo más importante") + '</h2>'
+    content = (Safe('<span class="eyebrow">Desde el punto de vista estratégico</span><h2 class="h2" data-split>El servicio al cliente es ') + hl("lo más importante") + Safe('</h2>'
                '<p class="lead">Entregamos al cliente una experiencia única de atención con el objetivo primordial de resolver las necesidades del cliente en la primera llamada, con los mejores índices de calidad del mercado.</p>'
-               '<p class="lead">El servicio al cliente es lo más importante desde el punto de vista estratégico: hoy los clientes son más exigentes que en el pasado. Wi Contact puede cerrar la brecha entre tus objetivos de servicio al cliente y el servicio que realmente puedes brindar. Podemos implementar un voicebot con funciones de enrutamiento y un self-service para un primer contacto con los clientes con bots y, en una segunda línea, un agente de servicio al cliente, todo acompañado de un CRM de gestión interna o externa como Salesforce y Dynamics.</p>')
+               '<p class="lead">El servicio al cliente es lo más importante desde el punto de vista estratégico: hoy los clientes son más exigentes que en el pasado. Wi Contact puede cerrar la brecha entre tus objetivos de servicio al cliente y el servicio que realmente puedes brindar. Podemos implementar un voicebot con funciones de enrutamiento y un self-service para un primer contacto con los clientes con bots y, en una segunda línea, un agente de servicio al cliente, todo acompañado de un CRM de gestión interna o externa como Salesforce y Dynamics.</p>'))
     r, body = _solution_body("atencion-al-cliente", "Atención al cliente", "Genera una experiencia " + hl("única") + " de servicio",
                              "Entregamos al cliente una experiencia única de atención con el objetivo primordial de resolver sus necesidades.",
                              content, "img/solutions/atencion-al-cliente-2.webp", "Cliente atendido por teléfono")
@@ -557,8 +550,8 @@ def page_atencion():
 
 
 def page_cobranza():
-    content = ('<span class="eyebrow">Cobranza</span><h2 class="h2" data-split>Recupera ingresos y mantén a tus clientes ' + hl("satisfechos") + '</h2>'
-               '<p class="lead">Recuperación de clientes en cartera vencida: rescatar ese ingreso y mantener a tus clientes satisfechos.</p>')
+    content = (Safe('<span class="eyebrow">Cobranza</span><h2 class="h2" data-split>Recupera ingresos y mantén a tus clientes ') + hl("satisfechos") + Safe('</h2>'
+               '<p class="lead">Recuperación de clientes en cartera vencida: rescatar ese ingreso y mantener a tus clientes satisfechos.</p>'))
     r, body = _solution_body("cobranza", "Cobranza", "Recuperación de clientes en " + hl("cartera vencida"),
                              "Rescata ese ingreso y mantén a tus clientes satisfechos.",
                              content, "img/solutions/cobranza-2.webp", "Pagos desde un teléfono móvil")
@@ -566,12 +559,12 @@ def page_cobranza():
 
 
 def page_telemarketing():
-    content = ('<span class="eyebrow">Servicios de crecimiento</span><h2 class="h2" data-split>Más contactos y más ventas por ' + hl("hora") + '</h2>'
+    content = (Safe('<span class="eyebrow">Servicios de crecimiento</span><h2 class="h2" data-split>Más contactos y más ventas por ') + hl("hora") + Safe('</h2>'
                '<p class="lead">Atendemos de manera directa con medios de comunicación efectivos, contactando a tus clientes potenciales y ayudando a la comercialización de tus servicios o productos.</p>'
-               '<p class="lead">El centro de contacto de salida Wi Contact ofrece una mayor productividad al mismo tiempo que ayuda a cumplir con regulaciones como la Ley de Protección al Consumidor de cada país. El marcador predictivo de Wi Contact reduce el costo por cliente potencial y mejora la eficiencia del agente, con hasta tres veces más contactos por hora.</p>'
+               '<p class="lead">El centro de contacto de salida Wi Contact ofrece una mayor productividad al mismo tiempo que ayuda a cumplir con regulaciones como la Ley de Protección al Consumidor de cada país. El marcador predictivo de Wi Contact reduce el costo por cliente potencial y mejora la eficiencia del agente, con hasta tres veces más contactos por hora.</p>')
                + bullet_list([
-                   "<strong>Ventas: tasas de cierre más altas.</strong> Ya sea un centro de recepción, una operación de ventas de salida o una combinación de ventas de entrada y salida, con Wi Contact experimentarás más contactos y ventas por hora y tiempos de aceleración más rápidos para los nuevos agentes.",
-                   "<strong>Marketing: reduce tu costo por cliente potencial.</strong> Para operaciones de marketing que necesitan nutrir prospectos y convertirlos en oportunidades de ventas, Wi Contact permite llegar a más clientes potenciales por hora con la información que tus representantes necesitan para convertirlos más rápido.",
+                   ("Ventas: tasas de cierre más altas.", "Ya sea un centro de recepción, una operación de ventas de salida o una combinación de ventas de entrada y salida, con Wi Contact experimentarás más contactos y ventas por hora y tiempos de aceleración más rápidos para los nuevos agentes."),
+                   ("Marketing: reduce tu costo por cliente potencial.", "Para operaciones de marketing que necesitan nutrir prospectos y convertirlos en oportunidades de ventas, Wi Contact permite llegar a más clientes potenciales por hora con la información que tus representantes necesitan para convertirlos más rápido."),
                ]))
     r, body = _solution_body("telemarketing", "Telemarketing", "Aumenta la productividad del " + hl("centro de llamadas"),
                              "Atendemos de manera directa con medios de comunicación efectivos, contactando a tus clientes potenciales.",
@@ -581,8 +574,8 @@ def page_telemarketing():
 
 def page_helpdesk():
     # Contenido breve a propósito: la web actual casi no tiene texto para esta solución.
-    content = ('<span class="eyebrow">Helpdesk</span><h2 class="h2" data-split>Gestiona y ' + hl("soluciona") + ' las necesidades de tus clientes</h2>'
-               '<p class="lead">Es un conjunto de recursos tecnológicos y humanos para prestar servicios con la posibilidad de gestionar y solucionar las necesidades de tus clientes.</p>')
+    content = (Safe('<span class="eyebrow">Helpdesk</span><h2 class="h2" data-split>Gestiona y ') + hl("soluciona") + Safe(' las necesidades de tus clientes</h2>'
+               '<p class="lead">Es un conjunto de recursos tecnológicos y humanos para prestar servicios con la posibilidad de gestionar y solucionar las necesidades de tus clientes.</p>'))
     r, body = _solution_body("helpdesk", "Helpdesk", hl("Helpdesk"),
                              "Recursos tecnológicos y humanos para prestar servicios con la posibilidad de gestionar y solucionar.",
                              content, "img/solutions/helpdesk-2.webp", "Ejecutiva de helpdesk")
@@ -590,9 +583,9 @@ def page_helpdesk():
 
 
 def page_telemedicina():
-    content = ('<span class="eyebrow">Telemedicina</span><h2 class="h2" data-split>La mejor opción para solucionar muchos vacíos en el ' + hl("sistema sanitario") + '</h2>'
+    content = (Safe('<span class="eyebrow">Telemedicina</span><h2 class="h2" data-split>La mejor opción para solucionar muchos vacíos en el ') + hl("sistema sanitario") + Safe('</h2>'
                '<p class="lead">Desde la escasez de médicos de atención primaria para poblaciones vulnerables. Nuestra solución se ha implementado hace 6 años en MiConsultorioya: el 80% de las visitas al doctor son enfermedades de primer contacto (gripe, dolor de estómago, dolor muscular, etc.).</p>'
-               '<p class="lead">Todo esto se resuelve en minutos, sin salir de la oficina o de casa, sin gastos de traslado ni tiempo de espera, con un costo que no llega al 5% del de una consulta normal y con la más alta calidad de diagnóstico y tratamiento.</p>'
+               '<p class="lead">Todo esto se resuelve en minutos, sin salir de la oficina o de casa, sin gastos de traslado ni tiempo de espera, con un costo que no llega al 5% del de una consulta normal y con la más alta calidad de diagnóstico y tratamiento.</p>')
                + bullet_list([
                    "Ayuda a salvar los obstáculos sociales en la sanidad, ya que elimina las barreras físicas para el acceso a la medicina.",
                    "Garantiza una atención más rápida, lo que permite una mayor satisfacción del paciente a la vez que se reducen los costos operacionales.",
@@ -612,15 +605,15 @@ def page_nosotros():
     body = page_hero(r, [("Nosotros", None)], "Nosotros", "De la experiencia al " + hl("software"),
                      "Wimprove nace para desarrollar aplicaciones de software con el fin de asegurar la demanda de los usuarios.")
 
-    ba = (f'<div class="ba" data-ba><img class="ba__after" src="{r}assets/img/about/despues.webp" alt="Ejecutiva trabajando con calma frente a su computadora" width="750" height="580" loading="lazy" />'
+    ba = (Safe(f'<div class="ba" data-ba><img class="ba__after" src="{r}assets/img/about/despues.webp" alt="Ejecutiva trabajando con calma frente a su computadora" width="750" height="580" loading="lazy" />'
           f'<div class="ba__before"><img src="{r}assets/img/about/antes.webp" alt="Ejecutivo de call center frustrado" width="750" height="580" loading="lazy" /></div>'
-          '<span class="ba__label ba__label--l">Antes</span><span class="ba__label ba__label--r">Después</span><span class="ba__handle" aria-hidden="true">' + ic("arrows-left-right") + '</span>'
-          '<input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar antes y después" /></div>')
+          '<span class="ba__label ba__label--l">Antes</span><span class="ba__label ba__label--r">Después</span><span class="ba__handle" aria-hidden="true">') + ic("arrows-left-right") + Safe('</span>'
+          '<input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar antes y después" /></div>'))
     story = split(
         ba,
-        '<span class="eyebrow">Nuestra historia</span><h2 class="h2" data-split>Software a la medida de lo que ' + hl("requiere tu negocio") + '</h2>'
+        Safe('<span class="eyebrow">Nuestra historia</span><h2 class="h2" data-split>Software a la medida de lo que ') + hl("requiere tu negocio") + Safe('</h2>'
         '<p class="lead">Hoy en día, las aplicaciones de software deben estar a la altura de las necesidades de las empresas. Nuestro principal beneficio es hacer que los desarrollos estén a la medida de lo que requiere el negocio, con resultados visibles, que respondan a picos de demanda, asequibles y de bajo costo.</p>'
-        '<p class="lead">La actividad de las empresas necesita que sus herramientas tecnológicas se mantengan a pleno rendimiento, estén protegidas y supervisadas por un equipo preparado para solucionar cualquier eventualidad en el mínimo espacio de tiempo.</p>')
+        '<p class="lead">La actividad de las empresas necesita que sus herramientas tecnológicas se mantengan a pleno rendimiento, estén protegidas y supervisadas por un equipo preparado para solucionar cualquier eventualidad en el mínimo espacio de tiempo.</p>'))
     body += "\n" + section(story)
 
     nums = kpis([("", "2014", "", "Año en que iniciamos Wimprove"), ("", 10, "+", "Años en desarrollo de software"),
@@ -637,9 +630,9 @@ def page_nosotros():
     ], cols=3)
     body += "\n" + section(vals, eyebrow="Valores", title="Lo que " + hl("nos mueve"))
 
-    flags = '<ul class="flags" data-reveal>' + "".join(
+    flags = Safe('<ul class="flags" data-reveal>') + Safe("".join(
         f'<li><img src="{r}assets/img/flags/{f}.svg" alt="" width="56" height="56" loading="lazy" /><span>{n}</span></li>'
-        for f, n in [("mexico", "México"), ("colombia", "Colombia"), ("peru", "Perú")]) + "</ul>"
+        for f, n in [("mexico", "México"), ("colombia", "Colombia"), ("peru", "Perú")])) + Safe("</ul>")
     body += "\n" + section(
         flags, eyebrow="Presencia", title="Calidad reconocida en " + hl("Latinoamérica"), soft=True, center=True,
         lead="Wimprove es tu mejor alternativa para soluciones BPO y Contact Center. Nuestras soluciones operan en Latinoamérica, probadas con la rigurosidad de clientes de telecomunicaciones, banca, retail, etc.")
@@ -680,12 +673,8 @@ def page_contacto():
     path = "contactanos/"
     r = root_for(path)
     from layout import crumbs
-    form = contact_form("Consulta desde Contacto").replace("__ROOT__", r)
-    info = info_list([
-        ("phone", CONTACT["name"], f'<a href="tel:{CONTACT["phone_href"]}">{CONTACT["phone"]}</a>'),
-        ("envelope-simple", "Email", f'<a href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a>'),
-        ("map-pin", "Ubicación", f'<a href="https://maps.google.com/?q={CONTACT["map_q"]}" target="_blank" rel="noopener">Av. Ruiz Cortines 390, Mitras Centro,<br />64460 Monterrey, N.L., México</a>'),
-    ])
+    form = contact_form("Consulta desde Contacto", r)
+    info = contact_info_list()
     body = f"""    <section class="section contact contact--page on-dark" id="contacto">
       <span class="deco deco--c" aria-hidden="true"></span>
       <div class="container contact__grid">
@@ -694,10 +683,7 @@ def page_contacto():
           <span class="eyebrow">Contáctanos</span>
           <h1 class="display">¿Tienes dudas? <span class="hl">Déjanos un mensaje</span></h1>
           {info}
-          <div class="map" data-reveal>
-            <iframe title="Ubicación de Wimprove en Monterrey" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              src="https://maps.google.com/maps?q={CONTACT["map_q"]}&z=15&output=embed"></iframe>
-          </div>
+          {contact_map()}
         </div>
         <div data-reveal>{form}</div>
       </div>

@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
-"""Comprueba que todos los iconos Phosphor usados en las páginas existen en la versión que carga el sitio (2.1.1).
+"""Comprueba que todos los iconos Phosphor usados en las páginas existen en los archivos de Phosphor del proyecto (assets/phosphor/, versión 2.1.1).
 
-Uso: python tools/check_icons.py   (necesita conexión a internet)
+Uso: python tools/check_icons.py   (no necesita conexión a internet)
 """
 import re
 import sys
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {"assets", "frames", "tools", "css", "js", ".git"}
-BASE = "https://unpkg.com/@phosphor-icons/web@2.1.1/src"
+PHOSPHOR = ROOT / "assets" / "phosphor"
 
 
 def available(weight):
-    req = urllib.request.Request(f"{BASE}/{weight}/style.css", headers={"User-Agent": "Mozilla/5.0"})
-    css = urllib.request.urlopen(req, timeout=30).read().decode()
+    css = (PHOSPHOR / f"{weight}.css").read_text(encoding="utf-8")
     return set(re.findall(r"\.ph-" + weight + r"\.ph-([a-z0-9-]+):before", css))
 
 
