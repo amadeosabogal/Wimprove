@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from data import SITE  # noqa: E402
-from layout import analytics_body, analytics_head, contact_form, contact_info_list, contact_map, footer, header, render  # noqa: E402
+from layout import analytics_body, analytics_head, contact_form, contact_info_list, contact_map, floating_actions, footer, header, render  # noqa: E402
 from pages import ALL_PAGES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +46,7 @@ def update_home():
     text = home.read_text(encoding="utf-8")
     text = replace_block(text, "header", header("", "", home=True))
     text = replace_block(text, "footer", footer(""))
+    text = replace_block(text, "floating", floating_actions(""))
     text = replace_inline(text, "analytics-head", analytics_head())
     text = replace_inline(text, "analytics-body", analytics_body())
     text = replace_block(text, "contact-info", contact_info_list())

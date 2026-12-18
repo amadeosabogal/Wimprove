@@ -9,10 +9,11 @@ Regla de escapado (una sola):
   reciben lo que devuelven otros componentes.
 """
 import re
+from urllib.parse import quote
 from functools import wraps
 from html import escape as _escape
 
-from data import ANALYTICS, CONTACT, CONTACT_IAUDIT, PRIVACY_URL, PRODUCTS, SITE, SOLUTIONS
+from data import ANALYTICS, CONTACT, CONTACT_IAUDIT, FLOATING, PRIVACY_URL, PRODUCTS, SITE, SOLUTIONS
 
 
 class Safe(str):
@@ -173,7 +174,12 @@ def analytics_head():
     ads = _analytics_id("google_ads", r"AW-\d+")
     clarity = _analytics_id("clarity", r"[a-z0-9]+")
     hubspot = _analytics_id("hubspot", r"\d+")
+    banner = _analytics_id("hubspot_banner", r"\d+")
     out = ""
+    if banner:
+        out += (f'<!-- HubSpot aviso de cookies (el aviso lo configura HubSpot) -->\n  <script type="text/javascript" id="cookieBanner-{banner}" '
+                f'src="https://js.hs-banner.com/v2/{banner}/banner.js" data-cookieconsent="ignore" data-hs-ignore="true" '
+                f'data-loader="hs-scriptloader" data-hsjs-portal="{banner}" data-hsjs-env="prod" data-hsjs-hublet="na1"></script>\n  ')
     if gtm:
         out += ("<!-- Google Tag Manager -->\n  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
                 "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
@@ -189,6 +195,37 @@ def analytics_head():
     if hubspot:
         out += f'<!-- HubSpot seguimiento -->\n  <script type="text/javascript" id="hs-script-loader" async defer src="https://js.hs-scripts.com/{hubspot}.js"></script>\n  '
     return Safe(out)
+
+
+@html
+def floating_actions(root=""):
+    """Botones flotantes de la web actual: Messenger, WhatsApp, videollamada y chat. Solo WhatsApp está conectado:
+    los demás son maqueta (ventana de datos y avisos) hasta conectarlos con WISA. Los maneja js/main.js."""
+    wa = (f"https://api.whatsapp.com/send?phone={esc(FLOATING['whatsapp'])}"
+          f"&amp;text={esc(quote(FLOATING['whatsapp_text'], safe=''))}")
+    return f"""<div class="float-actions" role="group" aria-label="Contacto rápido">
+    <button type="button" class="float-btn float-btn--messenger" data-float-note="Messenger" aria-label="Messenger"><i class="ph-fill ph-messenger-logo" aria-hidden="true"></i></button>
+    <a class="float-btn float-btn--whatsapp" href="{wa}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></a>
+    <button type="button" class="float-btn float-btn--video" data-float-open="call" aria-label="Videollamada" aria-haspopup="dialog"><i class="ph-bold ph-video-camera" aria-hidden="true"></i></button>
+    <button type="button" class="float-btn float-btn--chat" data-float-note="Chat web" aria-label="Chat web"><i class="ph-fill ph-chat-circle-dots" aria-hidden="true"></i></button>
+  </div>
+  <p class="float-note" role="status" aria-live="polite" hidden></p>
+  <div class="call-modal" id="call-modal" role="dialog" aria-modal="true" aria-labelledby="call-title" hidden>
+    <div class="call-modal__card">
+      <button type="button" class="call-modal__close" data-float-close aria-label="Cerrar"><i class="ph-bold ph-x" aria-hidden="true"></i></button>
+      <i class="ph-bold ph-headset call-modal__icon" aria-hidden="true"></i>
+      <h2 id="call-title">Ingresa tus datos</h2>
+      <form class="call-form" novalidate>
+        <div class="call-field"><input name="nombre" type="text" placeholder="Nombre y apellido" autocomplete="name" aria-label="Nombre y apellido" required /></div>
+        <div class="call-field"><input name="telefono" type="tel" placeholder="Teléfono" autocomplete="tel" aria-label="Teléfono" required /></div>
+        <div class="call-field"><input name="documento" type="text" placeholder="Documento" aria-label="Documento" required /></div>
+        <label class="check"><input type="checkbox" name="acepto" required /><span>Sí, acepto la <a href="{root}{PRIVACY_URL}" target="_blank" rel="noopener">política de privacidad</a></span></label>
+        <button class="btn btn--call" type="submit">EMPECEMOS <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button>
+        <p class="call-form__status" role="status" aria-live="polite"></p>
+        <p class="call-form__note">* Para fines de calidad y por su seguridad la llamada puede ser grabada (voz)</p>
+      </form>
+    </div>
+  </div>"""
 
 
 def analytics_body():
@@ -253,6 +290,8 @@ def render(path, title, desc, body, section="", noindex=False, root=None):
   </main>
 
   {footer(root)}
+
+  {floating_actions(root)}
 
   <a class="to-top" href="#main" aria-label="Volver arriba"><i class="ph-bold ph-arrow-up" aria-hidden="true"></i></a>
 

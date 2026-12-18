@@ -35,11 +35,21 @@ CONTACT_IAUDIT = {
 #   google_ads Google Ads directo, p. ej. "AW-1234567890". Si ya usas GTM, configura Ads dentro de GTM y deja esto vacío.
 #   clarity    Microsoft Clarity, p. ej. "abc123xyz9".
 #   hubspot    ID del portal de HubSpot para el seguimiento (cookie hubspotutk), p. ej. "50110305".
+#   hubspot_banner  ID del portal de HubSpot para su aviso de cookies. La web actual wimprove.com ya lo carga
+#              (js.hs-banner.com/v2/50110305/banner.js). El aviso se configura y se muestra desde HubSpot, no desde aquí.
 ANALYTICS = {
     "gtm": "",
     "google_ads": "",
     "clarity": "",
     "hubspot": "",
+    "hubspot_banner": "50110305",
+}
+
+# Botones flotantes (copia de los de wimprove.com). WhatsApp es real; Messenger, videollamada y chat son solo maqueta
+# hasta que se conecten con la plataforma WISA.
+FLOATING = {
+    "whatsapp": "51944060853",
+    "whatsapp_text": "Hola! Estoy interesado en sus productos",
 }
 
 PRIVACY_URL = "politica-de-privacidad-y-proteccion-de-datos-personales/"

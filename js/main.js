@@ -140,13 +140,21 @@
         })
         .filter((f) => f.value);
 
+      const consentBox = form.elements.consent;
+      const consentText = consentBox.closest('label').textContent.replace(/\s+/g, ' ').trim();
+
       try {
         const res = await fetch(
           `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT.portalId}/${HUBSPOT.formId}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title } }),
+            body: JSON.stringify({
+              fields,
+              context: { pageUri: location.href, pageName: document.title },
+              // Constancia del consentimiento: el texto es el que el visitante vio junto a la casilla (obligatoria).
+              legalConsentOptions: { consent: { consentToProcess: true, text: consentText } },
+            }),
           }
         );
         if (!res.ok) throw new Error(`HubSpot ${res.status}`);
@@ -174,6 +182,68 @@
       if (form) form.dataset.context = a.dataset.setContext;
     });
   });
+
+  /* ---------- Botones flotantes ---------- */
+  // Solo WhatsApp es un enlace real. La ventana "Ingresa tus datos" y los avisos son maqueta: no envían nada.
+  (() => {
+    const modal = $('#call-modal');
+    const note = $('.float-note');
+    if (!modal) return;
+    const form = $('.call-form', modal);
+    const status = $('.call-form__status', modal);
+    let lastFocus = null;
+    let noteTimer = 0;
+
+    const focusable = () => $$('button, a[href], input', modal).filter((el) => !el.disabled && el.offsetParent !== null);
+    const setStatus = (text, isError) => { status.textContent = text; status.classList.toggle('is-error', !!isError); };
+
+    function openModal() {
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
+      setStatus('');
+      const first = $('input', modal);
+      if (first) first.focus();
+    }
+    function closeModal() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (lenis) lenis.start();
+      if (lastFocus) lastFocus.focus();
+    }
+
+    $$('[data-float-open="call"]').forEach((b) => b.addEventListener('click', openModal));
+    $$('[data-float-close]', modal).forEach((b) => b.addEventListener('click', closeModal));
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { closeModal(); return; }
+      if (e.key !== 'Tab') return;
+      const items = focusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const incomplete = $$('input[required]', form).some((el) => (el.type === 'checkbox' ? !el.checked : !el.value.trim()));
+      if (incomplete) { setStatus('Completa los datos y acepta la política de privacidad.', true); return; }
+      setStatus('Demostración: la videollamada aún no está conectada con WISA. No se envió ningún dato.');
+    });
+
+    // Messenger y chat web: maqueta hasta conectarlos.
+    $$('[data-float-note]').forEach((b) => b.addEventListener('click', () => {
+      if (!note) return;
+      note.textContent = `${b.dataset.floatNote}: esta función se conectará más adelante.`;
+      note.hidden = false;
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => { note.hidden = true; }, 4000);
+    }));
+  })();
 
   /* ---------- Movimiento ---------- */
   if (!window.gsap || !window.ScrollTrigger) {

@@ -32,6 +32,8 @@
       setTimeout(function () { if (!window.__wimproveReady) c.add('show-all'); }, 4000);
     })(document);
   </script>
+  <!-- HubSpot aviso de cookies (el aviso lo configura HubSpot) -->
+  <script type="text/javascript" id="cookieBanner-50110305" src="https://js.hs-banner.com/v2/50110305/banner.js" data-cookieconsent="ignore" data-hs-ignore="true" data-loader="hs-scriptloader" data-hsjs-portal="50110305" data-hsjs-env="prod" data-hsjs-hublet="na1"></script>
   <link rel="preload" href="../assets/phosphor/Phosphor-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../assets/phosphor/bold.css" />
   <link rel="stylesheet" href="../assets/phosphor/fill.css" />
@@ -128,6 +130,30 @@
       </div>
     </div>
   </footer>
+
+  <div class="float-actions" role="group" aria-label="Contacto rápido">
+    <button type="button" class="float-btn float-btn--messenger" data-float-note="Messenger" aria-label="Messenger"><i class="ph-fill ph-messenger-logo" aria-hidden="true"></i></button>
+    <a class="float-btn float-btn--whatsapp" href="https://api.whatsapp.com/send?phone=51944060853&amp;text=Hola%21%20Estoy%20interesado%20en%20sus%20productos" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></a>
+    <button type="button" class="float-btn float-btn--video" data-float-open="call" aria-label="Videollamada" aria-haspopup="dialog"><i class="ph-bold ph-video-camera" aria-hidden="true"></i></button>
+    <button type="button" class="float-btn float-btn--chat" data-float-note="Chat web" aria-label="Chat web"><i class="ph-fill ph-chat-circle-dots" aria-hidden="true"></i></button>
+  </div>
+  <p class="float-note" role="status" aria-live="polite" hidden></p>
+  <div class="call-modal" id="call-modal" role="dialog" aria-modal="true" aria-labelledby="call-title" hidden>
+    <div class="call-modal__card">
+      <button type="button" class="call-modal__close" data-float-close aria-label="Cerrar"><i class="ph-bold ph-x" aria-hidden="true"></i></button>
+      <i class="ph-bold ph-headset call-modal__icon" aria-hidden="true"></i>
+      <h2 id="call-title">Ingresa tus datos</h2>
+      <form class="call-form" novalidate>
+        <div class="call-field"><input name="nombre" type="text" placeholder="Nombre y apellido" autocomplete="name" aria-label="Nombre y apellido" required /></div>
+        <div class="call-field"><input name="telefono" type="tel" placeholder="Teléfono" autocomplete="tel" aria-label="Teléfono" required /></div>
+        <div class="call-field"><input name="documento" type="text" placeholder="Documento" aria-label="Documento" required /></div>
+        <label class="check"><input type="checkbox" name="acepto" required /><span>Sí, acepto la <a href="../politica-de-privacidad-y-proteccion-de-datos-personales/" target="_blank" rel="noopener">política de privacidad</a></span></label>
+        <button class="btn btn--call" type="submit">EMPECEMOS <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button>
+        <p class="call-form__status" role="status" aria-live="polite"></p>
+        <p class="call-form__note">* Para fines de calidad y por su seguridad la llamada puede ser grabada (voz)</p>
+      </form>
+    </div>
+  </div>
 
   <a class="to-top" href="#main" aria-label="Volver arriba"><i class="ph-bold ph-arrow-up" aria-hidden="true"></i></a>
 
